@@ -25,9 +25,7 @@
                 <tr>
                     <th>Status</th>
                     <td>
-                        <span class="badge theme-primary">
-                            {{ ucwords(str_replace('_', ' ', $application->status)) }}
-                        </span>
+                        <x-status-badge :status="$application->status" />
                     </td>
                 </tr>
                 <tr>

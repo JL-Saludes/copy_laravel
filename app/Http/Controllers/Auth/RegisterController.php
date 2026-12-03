@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\RegisterRequest;
 use App\Models\User;
+use App\Notifications\WelcomeApplicant;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -20,7 +21,9 @@ class RegisterController extends Controller
     {
         $user = User::create($request->safe()
             ->only(['name', 'email', 'password']));
+        $user->notify(new WelcomeApplicant());
         Auth::login($user);
+
         $request->session()->regenerate();
 
         return redirect()

@@ -5,7 +5,7 @@
 @section('content')
 <div class="text-center py-5">
 
-    <h1 class="fw-bold text-danger">403</h1>
+    <h1 class="fw-bold text-danger" style="color: maroon">403</h1>
 
     <p class="text-lg">
         {{ $exception->getMessage() ?: 'You are not allowed to access this page.' }}

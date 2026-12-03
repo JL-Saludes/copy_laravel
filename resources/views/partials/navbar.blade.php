@@ -17,7 +17,7 @@
                 <ul class="nav navbar-nav me-auto">
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href="{{ route('home') }}">Home</a>
-                    </li>
+                    
 
                     @auth
                         @if (auth()->user()->isAdmin())
@@ -57,6 +57,7 @@
                             </form>
                         </li>
                     @endauth
+                    </li>
                 </ul>
             </div>
         </dialog>

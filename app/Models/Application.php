@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Models;
+use App\Enum\ApplicationStatus;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -15,7 +16,7 @@ protected $fillable = [
     'program_id', 'reference_no', 'first_name', 'middle_name', 'last_name',
     'birth_date', 'sex', 'contact_number', 'address',
     'last_school_attended', 'general_average',
-    'submitted_at',
+    'submitted_at', 'reviewed_at', 'reviewed_by'
 ];
 
 public function casts(): array
@@ -25,6 +26,7 @@ public function casts(): array
         'general_average' => 'decimal:2',
         'submitted_at' => 'datetime',
         'reviewed_at' => 'datetime',
+        'status' => ApplicationStatus::class,
     ];
 }
 
@@ -45,15 +47,25 @@ public function user(): BelongsTo
 
     public function isDraft(): bool
     {
-        return $this->status === 'draft';
+        return $this->status === ApplicationStatus::Draft;
     }
 
     public function markSubmitted(): void
     {
-        $this->status = 'submitted';
+        $this->status = ApplicationStatus::Submitted;
         $this->submitted_at = now();
         $this->save();
     }
+
+    public function markReviewed( ApplicationStatus $status, ?string $remarks, User $reviewer): void {
+        $this->status = $status;
+        $this->remarks = $remarks;
+        $this->reviewed_at = now();
+        $this->reviewed_by = $reviewer->id;
+        $this->save();
+    }
+
+
 
     public function documents(): HasMany
     {

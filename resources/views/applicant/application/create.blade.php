@@ -4,7 +4,7 @@
 
 @section('content')
 
-    <h1 class="mb-4">Application Form</h1>
+    <h1 class="mb-4">Application Form</h1> mn   
 
     <form action="{{ route('applicant.application.store') }}" method="post">
         @csrf
